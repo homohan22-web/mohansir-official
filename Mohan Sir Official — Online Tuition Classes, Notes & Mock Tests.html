@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mohan Sir Official — Online Tuition Classes, Notes &amp; Mock Tests</title>
+  <meta name="description" content="Mohan Sir Official Android learning app — Live classes, recorded lectures, PDF study notes, and MCQ mock tests for students." />
+  <style>
+    :root {
+      --primary: #0DA6DF;
+      --primary-dark: #0284C7;
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --muted: #475569;
+      --border: #E2E8F0;
+      --green: #059669;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 18px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(2, 132, 199, 0.25);
+    }
+    .nav-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { font-size: 1.2rem; font-weight: 800; letter-spacing: 0.2px; }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin-left: 16px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      opacity: 0.95;
+    }
+    nav a:hover { text-decoration: underline; }
+    .hero {
+      background: linear-gradient(180deg, #E0F2FE 0%, var(--bg) 100%);
+      padding: 56px 20px 44px;
+      text-align: center;
+    }
+    .hero-inner { max-width: 780px; margin: 0 auto; }
+    .hero h1 { font-size: 2.1rem; font-weight: 800; margin-bottom: 12px; color: #0C4A6E; }
+    .hero p { font-size: 1.05rem; color: var(--muted); margin-bottom: 24px; }
+    .cta-btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 26px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.98rem;
+      box-shadow: 0 4px 12px rgba(13, 166, 223, 0.3);
+    }
+    .cta-btn:hover { background: var(--primary-dark); }
+    section {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 36px 20px;
+    }
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+      color: #0F172A;
+      border-left: 4px solid var(--primary);
+      padding-left: 12px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+    .card h3 { font-size: 1.1rem; margin-bottom: 8px; color: #0C4A6E; }
+    .card p, .card li { font-size: 0.94rem; color: var(--muted); }
+    .card ul { padding-left: 20px; margin-top: 8px; }
+    .price {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text);
+      margin: 10px 0 6px;
+    }
+    .price span {
+      font-size: 0.95rem;
+      color: #94A3B8;
+      text-decoration: line-through;
+      margin-left: 8px;
+      font-weight: 500;
+    }
+    .badge {
+      display: inline-block;
+      background: #ECFDF5;
+      color: var(--green);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .policy-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 16px;
+    }
+    .policy-card h3 { font-size: 1.08rem; color: #0F172A; margin-bottom: 8px; }
+    .policy-card p, .policy-card li { font-size: 0.94rem; color: var(--muted); margin-bottom: 6px; }
+    .policy-card ul { padding-left: 20px; }
+    .contact-box {
+      background: #F0F9FF;
+      border: 1px solid #BAE6FD;
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .contact-box p { margin-bottom: 8px; font-size: 0.98rem; }
+    .note-box {
+      background: #FFF7ED;
+      border: 1px solid #FDBA74;
+      color: #9A3412;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      margin-top: 10px;
+    }
+    footer {
+      background: #0F172A;
+      color: #CBD5E1;
+      text-align: center;
+      padding: 26px 20px;
+      font-size: 0.88rem;
+      margin-top: 32px;
+    }
+    footer a { color: #7DD3FC; text-decoration: none; margin: 0 8px; }
+    footer a:hover { text-decoration: underline; }
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 1.6rem; }
+      nav a { margin-left: 0; margin-right: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">Mohan Sir Official</div>
+      <nav>
+        <a href="#courses">Courses</a>
+        <a href="#contact">Contact</a>
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#terms">Terms</a>
+        <a href="#refund">Refund Policy</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="hero-inner">
+      <h1>Quality Tuition Classes, Anytime on Mobile</h1>
+      <p>Learn with Mohan Sir Official — interactive live classes with live whiteboard &amp; PDF notes, recorded lectures, chapter-wise study PDFs, and MCQ mock tests with detailed explanations.</p>
+      <a class="cta-btn" href="#courses">Explore Courses &amp; Pricing</a>
+    </div>
+  </div>
+
+  <!-- COURSES & PRICING -->
+  <section id="courses">
+    <h2>Courses &amp; Pricing</h2>
+    <p style="color:#475569;margin-bottom:18px;font-size:0.95rem;">
+      All prices below are listed in Indian Rupees (INR). Students purchase digital access directly inside the <strong>Mohan Sir Official</strong> Android app via Razorpay.
+    </p>
+    <div class="grid">
+      <div class="card">
+        <div class="badge">+2 Arts • 180 Days</div>
+        <h3>Cost, Revenue and Supply ll Economics ll</h3>
+        <p>Concept clarity with chapter-wise MCQs and complete PDF notes by Mohan Sir.</p>
+        <div class="price">&#8377;149 <span>&#8377;399</span></div>
+      </div>
+      <div class="card">
+        <div class="badge">+2 Arts • 28 Days</div>
+        <h3>Mock Test (+2 Arts)</h3>
+        <p>Focused MCQ practice mock tests with instant score and answer review.</p>
+        <div class="price">&#8377;49 <span>&#8377;99</span></div>
+      </div>
+      <div class="card">
+        <div class="badge">OSSC • 180 Days</div>
+        <h3>CGL</h3>
+        <p>Complete syllabus coverage and unit-wise mock tests for OSSC CGL preparation.</p>
+        <div class="price">&#8377;299 <span>&#8377;599</span></div>
+      </div>
+      <div class="card">
+        <div class="badge">10th Class • 180 Days</div>
+        <h3>10th Class Complete Course (All Subjects)</h3>
+        <p>Complete recorded &amp; live classes covering Mathematics, Science, Social Science, English &amp; Odia.</p>
+        <div class="price">&#8377;299 <span>&#8377;499</span></div>
+      </div>
+      <div class="card">
+        <div class="badge">10th Class • Lifetime</div>
+        <h3>10th Class Full Mock Test Series</h3>
+        <p>10 full-length board pattern mock test series with detailed solutions and rank analysis.</p>
+        <div class="price">&#8377;99 <span>&#8377;199</span></div>
+      </div>
+      <div class="card">
+        <div class="badge">8th Class • Lifetime</div>
+        <h3>8th Class Smart Study Course</h3>
+        <p>Interactive recorded lessons and printable chapter notes tailored for Class 8 students.</p>
+        <div class="price">&#8377;299 <span>&#8377;499</span></div>
+      </div>
+      <div class="card">
+        <div class="badge">9th Class • Lifetime</div>
+        <h3>9th Class Foundation Batch</h3>
+        <p>Strong foundation course with clear explanations, notes, and regular doubt clearing.</p>
+        <div class="price">&#8377;299 <span>&#8377;499</span></div>
+      </div>
+      <div class="card">
+        <div class="badge">+2 Arts • Lifetime</div>
+        <h3>Complete Economics Masterclass</h3>
+        <p>Concept video classes, chapter-wise MCQs revision, previous year questions, PDF study materials, and full-length mock tests by Mohan Sir.</p>
+        <div class="price">&#8377;299 <span>&#8377;599</span></div>
+      </div>
+      <div class="card">
+        <div class="badge">+2 Arts • 30 Days</div>
+        <h3>Education</h3>
+        <p>Full CHSE syllabus coverage with handwritten notes, diagrams, and exam-focused revision.</p>
+        <div class="price">&#8377;99 <span>&#8377;199</span></div>
+      </div>
+      <div class="card">
+        <div class="badge">+2 Science • Lifetime</div>
+        <h3>+2 Science Revision &amp; Test Series</h3>
+        <p>Chapter-wise practice tests, PYQ discussion, and important formula sheets for board exams.</p>
+        <div class="price">&#8377;199 <span>&#8377;399</span></div>
+      </div>
+      <div class="card">
+        <div class="badge">+3 Arts • Lifetime</div>
+        <h3>+3 Arts Economics Honours Batch</h3>
+        <p>Semester-wise recorded lectures, micro &amp; macro economics notes, and model question papers.</p>
+        <div class="price">&#8377;399 <span>&#8377;799</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT US -->
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <div class="contact-box">
+      <p><strong>Business / App Name:</strong> Mohan Sir Official</p>
+      <p><strong>Educator / Owner:</strong> Mohan Sir</p>
+      <p><strong>Phone / WhatsApp:</strong> <a href="tel:+916370024411" style="color:#0284C7;text-decoration:none;font-weight:600;">+91-6370024411</a></p>
+      <p><strong>Email:</strong> <a href="mailto:homohan22@gmail.com" style="color:#0284C7;text-decoration:none;font-weight:600;">homohan22@gmail.com</a></p>
+      <p><strong>Address:</strong> Balasore, Odisha, PIN - 756049, India</p>
+      <p><strong>Support Hours:</strong> Monday to Saturday, 9:00 AM – 7:00 PM IST</p>
+    </div>
+  </section>
+
+  <!-- PRIVACY POLICY (Matches PrivacyPolicyActivity + Play Store Requirements) -->
+  <section id="privacy">
+    <h2>Privacy Policy</h2>
+    <p style="color:#475569;margin-bottom:14px;font-size:0.9rem;">Last updated: December 2026</p>
+
+    <div class="policy-card">
+      <h3>1. Information We Collect</h3>
+      <p>When you register or use <strong>Mohan Sir Official</strong>, we may collect your name, mobile number, email address, class/batch details, profile information you choose to provide (such as educational details or optional documents), mock test attempts, course enrollments, and reviews/testimonials you voluntarily submit.</p>
+    </div>
+
+    <div class="policy-card">
+      <h3>2. How We Use Your Information</h3>
+      <ul>
+        <li>Create and manage your student account.</li>
+        <li>Provide access to study materials, live class schedules, mock tests, and purchased courses.</li>
+        <li>Track your test performance, enrolled batches, and payment receipts inside your Profile.</li>
+        <li>Enable private 1-on-1 doubt support chats with Mohan Sir.</li>
+        <li>Send important class announcements and notices.</li>
+      </ul>
+    </div>
+
+    <div class="policy-card">
+      <h3>3. Payments &amp; Security (Razorpay)</h3>
+      <p>All online course payments are processed securely through <strong>Razorpay</strong>. Mohan Sir Official does not store your debit/credit card numbers, CVV, UPI PIN, or net-banking passwords on our servers. We only store your course enrollment status, transaction/payment ID, amount, and validity date for receipts and course access.</p>
+    </div>
+
+    <div class="policy-card">
+      <h3>4. Data Storage &amp; Protection</h3>
+      <p>Your account data, chat messages, enrollments, and test scores are stored securely on Google Firebase with strict access rules so that only you and authorized administrators (Mohan Sir) can access your personal records, chats, and payment receipts. Students cannot view other students' private details or chats.</p>
+    </div>
+
+    <div class="policy-card">
+      <h3>5. Permissions We Use</h3>
+      <ul>
+        <li><strong>Internet &amp; Network State:</strong> To load classes, PDFs, tests, and sync data.</li>
+        <li><strong>Notifications:</strong> To alert you about new notices and live classes.</li>
+        <li><strong>Camera &amp; Microphone (optional):</strong> Only when joining interactive live classes.</li>
+      </ul>
+    </div>
+
+    <div class="policy-card">
+      <h3>6. Third-Party Services</h3>
+      <p>This app uses trusted third-party services including Google Firebase (Authentication, Realtime Database, Storage), Google Sign-In, Razorpay (Payments), and external educational links such as YouTube and Google Drive. These services operate under their own privacy policies.</p>
+    </div>
+
+    <div class="policy-card">
+      <h3>7. Student Privacy</h3>
+      <p>We do not sell, rent, or trade your personal information with advertisers or unrelated third parties. Reviews posted under Students Testimonial display your name, class, rating, and review text inside the app; you can edit or delete your own testimonial anytime.</p>
+    </div>
+
+    <div class="policy-card">
+      <h3>8. Account Deletion &amp; Data Requests</h3>
+      <p>If you wish to update, export, or permanently delete your account and associated personal data from Mohan Sir Official, please contact Mohan Sir via the in-app <strong>Chats</strong> tab or email us at <strong><a href="mailto:homohan22@gmail.com" style="color:#0284C7;text-decoration:none;">homohan22@gmail.com</a></strong> (or call <strong>+91-6370024411</strong>). We process all verified deletion requests promptly (within 7 business days).</p>
+    </div>
+  </section>
+
+  <!-- TERMS & CONDITIONS -->
+  <section id="terms">
+    <h2>Terms &amp; Conditions</h2>
+    <div class="policy-card">
+      <ul>
+        <li>All courses, videos, live classes, PDF notes, and mock tests inside <strong>Mohan Sir Official</strong> are strictly for personal, non-commercial educational use by the enrolled student.</li>
+        <li>Sharing account credentials, screen-recording, redistributing, or republishing paid course content without written permission is strictly prohibited and may result in account suspension.</li>
+        <li>Course validity is clearly displayed on each course overview page before purchase (e.g., 365 days or Lifetime access).</li>
+        <li>We reserve the right to update syllabus content, live class schedules, pricing, and these terms at any time to improve the learning experience.</li>
+        <li>By creating an account or purchasing a course, you agree to these Terms &amp; Conditions and our Privacy and Refund Policies.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CANCELLATION & REFUND POLICY -->
+  <section id="refund">
+    <h2>Cancellation &amp; Refund Policy</h2>
+    <div class="policy-card">
+      <h3>Failed or Duplicate Payments</h3>
+      <p>If money is deducted from your bank account or UPI during a <strong>failed, cancelled, or duplicate payment</strong> and the course is not unlocked, the deducted amount will be <strong>automatically refunded to your original payment method within 5–7 business days</strong>.</p>
+      <h3>Digital Course Purchases</h3>
+      <p>Because digital study materials, recorded videos, PDFs, and mock tests become instantly accessible after purchase, completed course purchases are generally non-refundable once accessed. However, if you face a genuine technical issue or accidental duplicate order, please contact Mohan Sir via the in-app <strong>Talk to us / Chats</strong> option or email us with your Payment ID within 48 hours of purchase.</p>
+      <h3>Support for Refunds</h3>
+      <p>Approved refunds are processed via Razorpay back to the original source account within <strong>5–7 business days</strong>.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Mohan Sir Official. All rights reserved.</p>
+    <p style="margin-top:8px;">
+      <a href="#courses">Courses</a> |
+      <a href="#contact">Contact</a> |
+      <a href="#privacy">Privacy Policy</a> |
+      <a href="#terms">Terms</a> |
+      <a href="#refund">Refund Policy</a>
+    </p>
+  </footer>
+
+</body>
+</html>
